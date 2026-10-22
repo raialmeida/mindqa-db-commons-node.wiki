@@ -9,7 +9,7 @@ Variáveis do processo têm prioridade.
 | ----------------- | ------------------------------- | ---------------------------------------- |
 | Prefixo simples   | `POSTGRESQL_HOST`               | Inferido pelo prefixo                    |
 | Alias por banco   | `POSTGRESQL_PRINCIPAL_HOST`     | Inferido pelo prefixo                    |
-| Conexão genérica  | `DB_CONNECTIONS_PRINCIPAL_HOST` | Definido em `TYPE`                       |
+| Conexão genérica  | `DB_CONNECTIONS_PRINCIPAL_HOST` | Definido em `TYPE`; padrão SQL Server    |
 | Configuração raiz | `DB_HOST`                       | Definido em `DB_TYPE`; padrão SQL Server |
 
 Prefixos suportados: `POSTGRESQL_`, `SQLSERVER_`, `MYSQL_` e `ORACLE_`.
@@ -35,6 +35,17 @@ Prefixos suportados: `POSTGRESQL_`, `SQLSERVER_`, `MYSQL_` e `ORACLE_`.
 
 `DB_DEFAULT_CONNECTION` e `DB_CONFIG_CACHE_ENABLED` são globais e não recebem o
 prefixo de uma conexão.
+
+## Seleção da conexão padrão
+
+Os métodos diretos `select()`, `execute()` e `database()` selecionam o destino nesta ordem:
+
+1. conexão indicada por `DB_DEFAULT_CONNECTION`;
+2. configuração raiz `DB_*`, quando não há seletor;
+3. única conexão nomeada disponível, quando não há configuração raiz;
+4. erro de configuração, quando existem várias conexões nomeadas sem um padrão.
+
+`connection(nome)` faz uma seleção explícita e não depende dessa ordem. Uma configuração raiz incompleta ainda é selecionada na etapa 2 e gera uma mensagem indicando o campo obrigatório ausente.
 
 ## Configuração raiz
 

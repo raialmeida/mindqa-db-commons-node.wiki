@@ -7,10 +7,10 @@ O adaptador Cypress executa as consultas no processo Node do Cypress. Assim, cre
 Registre as tarefas em `cypress.config.js`:
 
 ```javascript
-import { defineConfig } from 'cypress';
-import { createDatabaseTasks } from '@mindqa/db-commons/cypress';
+const { defineConfig } = require('cypress');
+const { createDatabaseTasks } = require('@mindqa/db-commons/cypress');
 
-export default defineConfig({
+module.exports = defineConfig({
   e2e: {
     setupNodeEvents(on) {
       on('task', createDatabaseTasks());
@@ -154,6 +154,8 @@ Falha na tarefa db:select (conexão: padrão, base: configurada): error [42P01]:
 ```
 
 O prefixo `CypressError` é acrescentado pelo próprio Cypress. A biblioteca fornece a descrição da tarefa e a cadeia serializada do erro original.
+
+A biblioteca não acrescenta SQL, parâmetros ou credenciais à mensagem. Entretanto, o texto original do driver pode conter detalhes do banco ou da conexão. Revise esse conteúdo antes de publicá-lo em logs ou relatórios.
 
 Erros de entrada são apresentados antes da tentativa de acesso ao banco. Exemplos:
 

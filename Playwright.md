@@ -152,16 +152,8 @@ Evite fechar o pool enquanto outros testes do mesmo worker ainda o utilizam. Tam
 
 ## Erros
 
-Falhas de banco são lançadas como `DatabaseError`. O erro original do driver permanece em `cause`:
+Quando uma operação de banco falha, a Promise rejeita com `DatabaseError` e o Playwright marca o teste como falho automaticamente. Não é necessário usar `try/catch` apenas para relançar o erro.
 
-```typescript
-try {
-  await DatabaseService.select('SELECT * FROM tabela_inexistente');
-} catch (error) {
-  console.error(error);
-  console.error('Erro original:', (error as Error).cause);
-  throw error;
-}
-```
+O erro original do driver permanece disponível em `cause`. Diferentemente do Cypress, o Playwright recebe o objeto de erro diretamente no processo Node, sem atravessar a serialização de `cy.task()`.
 
-Diferentemente do Cypress, o Playwright não atravessa a fronteira de `cy.task()`. Por isso, recebe o objeto de erro e sua causa diretamente no processo Node.
+A causa pode conter detalhes fornecidos pelo driver. Consulte-a somente quando precisar diagnosticar a falha e revise as informações antes de enviá-las para logs ou relatórios compartilhados.

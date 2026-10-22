@@ -1,6 +1,6 @@
 # Erros, pool e cache
 
-A biblioteca separa erros de configuração de falhas reportadas pelo driver. Ela não possui logger nem produz logs automaticamente. SQL, parâmetros e credenciais não são incluídos nas mensagens públicas.
+A biblioteca separa erros de configuração de falhas reportadas pelo driver e não produz logs automaticamente. Na API principal, `DatabaseError` possui uma mensagem genérica e não acrescenta SQL, parâmetros ou credenciais. O erro original permanece em `cause`; no Cypress, sua descrição é incluída na mensagem da tarefa e pode conter detalhes fornecidos pelo driver.
 
 ## Erros de configuração
 
@@ -140,4 +140,4 @@ As variáveis de `process.env` fazem parte da identidade do cache; mudar uma del
 3. Confira host e porta sem protocolo, barra ou porta duplicada no campo `HOST`.
 4. Confirme o nome da conexão usado em `connection()`.
 5. Verifique se o banco ou service name existe e se o usuário possui acesso.
-6. Inspecione a mensagem da `cause` para obter o código originais do driver.
+6. Inspecione `cause` para obter a mensagem e o código originais do driver.

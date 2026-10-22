@@ -83,9 +83,14 @@ const clientes = await DatabaseService.select(
 );
 ```
 
-Sem `DB_DEFAULT_CONNECTION`, uma única conexão nomeada pode ser selecionada automaticamente. Com várias conexões, informe a conexão padrão ou use `connection(nome)` em cada operação.
+A seleção usada por `DatabaseService.select()`, `execute()` e `database()` segue esta ordem:
 
-Uma configuração direta com `DB_HOST`, `DB_USER` e os demais campos `DB_*` continua sendo a conexão padrão quando ela está presente.
+1. `DB_DEFAULT_CONNECTION`, quando definido;
+2. a configuração raiz `DB_*`, quando não existe um seletor padrão;
+3. a única conexão nomeada disponível, quando não existe configuração raiz;
+4. erro de configuração, quando há várias conexões nomeadas sem um padrão.
+
+`connection(nome)` sempre seleciona a conexão informada, independentemente do padrão. A presença de qualquer campo de conexão na raiz `DB_*` faz a biblioteca escolher essa configuração na etapa 2, mesmo que ela esteja incompleta.
 
 ## Trocar somente a base
 

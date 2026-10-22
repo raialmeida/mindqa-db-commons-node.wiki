@@ -20,14 +20,14 @@ pacote oferece tarefas próprias que mantêm o acesso ao banco no processo Node.
 - [[Playwright]]
 - [[Erros, pool e cache|Erros-pool-e-cache]]
 
-## Base de dados suportados
+## Bancos suportados
 
-| Banco      | Driver Node.js          | Porta padrão |
-| ---------- | ----------------------- | -----------: |
-| PostgreSQL | `pg`                    |         5432 |
-| SQL Server | `mssql`                 |         1433 |
-| MySQL      | `mysql2`                |         3306 |
-| Oracle     | `oracledb` em modo Thin |         1521 |
+| Banco      | Driver Node.js                         | Porta padrão |
+| ---------- | -------------------------------------- | -----------: |
+| PostgreSQL | `pg`                                   |         5432 |
+| SQL Server | `mssql`                                |         1433 |
+| MySQL      | `mysql2`                               |         3306 |
+| Oracle     | `oracledb` (sem Oracle Instant Client) |         1521 |
 
 A biblioteca gerencia a abertura e a liberação das conexões. O pool é opcional
 e fica desabilitado por padrão. As operações usam auto-commit e não são repetidas
