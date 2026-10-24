@@ -68,6 +68,42 @@ DatabaseError: Falha na operação de banco de dados.
 
 O texto e o código da causa dependem do banco e do driver. No Cypress, o adaptador transforma a cadeia de causas em texto serializável; consulte [[Cypress]].
 
+## Certificado do SQL Server
+
+Uma conexão criptografada pode falhar quando o SQL Server apresenta um certificado autoassinado, emitido por uma autoridade interna não reconhecida pelo Node.js ou com um nome diferente do host configurado. O erro original costuma conter mensagens como `self-signed certificate` ou `unable to verify the first certificate`.
+
+A solução preferencial é instalar ou informar corretamente a cadeia da autoridade certificadora no ambiente que executa os testes. Em um ambiente controlado de desenvolvimento ou QA, também é possível permitir que o driver aceite o certificado apresentado:
+
+```dotenv
+SQLSERVER_TRUST_SERVER_CERTIFICATE=true
+```
+
+Use o mesmo prefixo da conexão. Para uma conexão nomeada `principal`, por exemplo:
+
+```dotenv
+SQLSERVER_PRINCIPAL_TRUST_SERVER_CERTIFICATE=true
+```
+
+Na configuração genérica, os equivalentes são:
+
+```dotenv
+DB_TRUST_SERVER_CERTIFICATE=true
+DB_CONNECTIONS_PRINCIPAL_TRUST_SERVER_CERTIFICATE=true
+```
+
+Defina somente a variável correspondente ao prefixo utilizado pela conexão. `TRUST_SERVER_CERTIFICATE=true` mantém a criptografia, mas desabilita a validação do certificado do servidor; por isso, use essa opção apenas quando o servidor e a rede forem confiáveis.
+
+No Cypress, quando o driver do SQL Server identificar esse tipo de falha, a mensagem da tarefa sugere a variável adequada. Uma conexão nomeada pode produzir uma saída semelhante a esta:
+
+```text
+CypressError: cy.task('db:select') failed with the following error:
+Falha na tarefa db:select (conexão: principal): ConnectionError [ESOCKET]: Failed to connect to db.internal:1433 - self-signed certificate. Para aceitar o certificado em um ambiente controlado, defina SQLSERVER_PRINCIPAL_TRUST_SERVER_CERTIFICATE=true (ou DB_CONNECTIONS_PRINCIPAL_TRUST_SERVER_CERTIFICATE=true, conforme o prefixo da conexão).
+```
+
+No Playwright, Selenium e demais consumidores da API principal, a biblioteca lança `DatabaseError` e preserva a falha do driver em `cause`. Nesses casos, consulte `error.cause` para identificar a mensagem do certificado e aplique a mesma configuração.
+
+Depois de alterar o arquivo `.env`, reinicie o processo do executor de testes para que ele carregue a nova configuração. No modo interativo do Cypress, feche e abra novamente o Cypress.
+
 ## Erros de argumentos
 
 SQL vazio, número incorreto de marcadores e parâmetros incompatíveis geram `TypeError` antes da execução:

@@ -80,6 +80,17 @@ describe('clientes', () => {
 
 Os campos `connection` e `database` são opcionais. Quando omitidos, a biblioteca usa a conexão e a base definidas como padrão na configuração em `.env`.
 
+## Autocomplete e documentação no TypeScript
+
+O entrypoint `@mindqa/db-commons/cypress` amplia os tipos nativos do Cypress. Assim, o editor reconhece os argumentos e os retornos de `db:select`, `db:execute` e `db:closePools` e mostra a documentação de `sql`, `params`, `connection` e `database` diretamente no `cy.task()`.
+
+Normalmente a importação existente em `cypress.config.ts` já carrega essa extensão. Se a configuração e os testes pertencerem a projetos TypeScript separados, carregue os tipos no arquivo de suporte sem gerar uma importação em tempo de execução:
+
+```typescript
+// cypress/support/e2e.ts
+import type {} from '@mindqa/db-commons/cypress';
+```
+
 ## Inserir, atualizar ou excluir
 
 ```javascript
@@ -150,10 +161,10 @@ Falha na tarefa db:select (conexão: principal, base: qa_database): Error [28P01
 Em um SQL inválido, a parte final contém a mensagem original do driver:
 
 ```text
-Falha na tarefa db:select (conexão: padrão, base: configurada): error [42P01]: relation "clientes_inexistentes" does not exist
+Falha na tarefa db:select: error [42P01]: relation "clientes_inexistentes" does not exist
 ```
 
-O prefixo `CypressError` é acrescentado pelo próprio Cypress. A biblioteca fornece a descrição da tarefa e a cadeia serializada do erro original.
+O prefixo `CypressError` é acrescentado pelo próprio Cypress. A biblioteca fornece a descrição da tarefa, a conexão e a base quando informadas, além da cadeia serializada do erro original. Campos omitidos na task não recebem rótulos genéricos na mensagem.
 
 A biblioteca não acrescenta SQL, parâmetros ou credenciais à mensagem. Entretanto, o texto original do driver pode conter detalhes do banco ou da conexão. Revise esse conteúdo antes de publicá-lo em logs ou relatórios.
 

@@ -60,18 +60,19 @@ DB_NAME=qa_database
 
 A configuração raiz não é herdada por conexões nomeadas.
 
-## Alias com tipo inferido
+## Prefixo com tipo inferido
 
 ```dotenv
-ORACLE_PRINCIPAL_HOST=localhost
-ORACLE_PRINCIPAL_PORT=1521
-ORACLE_PRINCIPAL_USER=qa_user
-ORACLE_PRINCIPAL_PASS="sua_senha"
-ORACLE_PRINCIPAL_NAME=FREEPDB1
+ORACLE_HOST=127.0.0.1
+ORACLE_PORT=51521
+ORACLE_USER=mindqa
+ORACLE_PASS=Mindqa_Test_123!
+ORACLE_NAME=FREEPDB1
 ```
 
-A conexão se chama `principal`; `TYPE` pode ser omitido porque `ORACLE_` define o
-driver.
+`TYPE` pode ser omitido porque o prefixo `ORACLE_` define o banco. Quando essa é
+a única conexão configurada, a biblioteca a seleciona automaticamente. Ela
+também pode ser selecionada explicitamente com `connection('oracle')`.
 
 ## Conexão genérica
 
@@ -86,7 +87,7 @@ DB_CONNECTIONS_PRINCIPAL_NAME=FREEPDB1
 
 Nomes de conexão começam com uma letra e usam apenas letras ASCII e números. A
 seleção ignora espaços nas extremidades e diferenças entre maiúsculas e
-minúsculas.
+minúsculas. Pode ser selecionada explicitamente com `connection('principal')`.
 
 Não configure o mesmo nome com prefixos de bancos diferentes. Por exemplo,
 `MYSQL_PRINCIPAL_*` e `ORACLE_PRINCIPAL_*` juntos tornam `principal` ambígua.
