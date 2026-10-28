@@ -19,17 +19,48 @@ npm install --save-dev @mindqa/db-commons
 Os drivers de PostgreSQL, SQL Server, MySQL e Oracle são dependências do pacote.
 O Oracle usa o modo Thin e não exige Oracle Instant Client.
 
-## Configuração mínima
+## Configuração
 
-Crie `.env` no diretório em que o comando de testes é executado. As chaves podem usar o prefixo genérico `DB_`, com o tipo definido em `DB_TYPE`, ou um prefixo que identifique diretamente o banco: `POSTGRESQL_`, `SQLSERVER_`, `MYSQL_` ou `ORACLE_`. Consulte [[Múltiplas conexões e bases]] para configurar outras bases.
+Crie `.env` no diretório em que o comando de testes é executado. As chaves podem
+usar o prefixo genérico `DB_`, com o tipo definido em `DB_TYPE`, ou um prefixo
+que identifique diretamente o banco: `POSTGRESQL_`, `SQLSERVER_`, `MYSQL_` ou
+`ORACLE_`. Com o prefixo específico, o tipo é inferido e `TYPE` pode ser
+omitido. Use no arquivo o conjunto correspondente ao banco que será acessado:
 
 ```dotenv
+# PostgreSQL
 POSTGRESQL_HOST=localhost
 POSTGRESQL_PORT=5432
 POSTGRESQL_USER=qa_user
 POSTGRESQL_PASS="sua_senha"
 POSTGRESQL_NAME=qa_database
+
+# SQL Server
+SQLSERVER_HOST=localhost
+SQLSERVER_PORT=1433
+SQLSERVER_USER=qa_user
+SQLSERVER_PASS="sua_senha"
+SQLSERVER_NAME=qa_database
+
+# MySQL
+MYSQL_HOST=localhost
+MYSQL_PORT=3306
+MYSQL_USER=qa_user
+MYSQL_PASS="sua_senha"
+MYSQL_NAME=qa_database
+
+# Oracle
+ORACLE_HOST=localhost
+ORACLE_PORT=1521
+ORACLE_USER=qa_user
+ORACLE_PASS="sua_senha"
+ORACLE_NAME=FREEPDB1
 ```
+
+No Oracle, `NAME` representa o service name. O `.env` pode configurar um único
+banco ou várias conexões. Para esses casos, consulte
+[[Múltiplas conexões e bases]]. Consulte também a
+[[Referência de configuração]] para todos os campos disponíveis.
 
 Com apenas uma conexão configurada, ela é selecionada automaticamente. Quando
 houver mais de uma, defina a conexão padrão:
