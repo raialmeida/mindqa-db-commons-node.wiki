@@ -6,6 +6,8 @@ MySQL e Oracle** durante testes automatizados com JavaScript e TypeScript.
 A configuração pode vir de variáveis de ambiente ou arquivos `.env`. A API
 principal funciona em qualquer teste executado no Node.js. Para o Cypress, o
 pacote oferece tarefas próprias que mantêm o acesso ao banco no processo Node.
+Também é possível configurar várias conexões e bases, inclusive de bancos
+diferentes, e utilizá-las no mesmo cenário de teste.
 
 ## Conteúdo
 

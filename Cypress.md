@@ -19,16 +19,30 @@ module.exports = defineConfig({
 });
 ```
 
-A configuração do banco usa o mesmo `.env` e as mesmas variáveis de ambiente da API principal:
+A configuração do banco usa o mesmo `.env` e as mesmas variáveis de ambiente da API principal. O tipo pode ser inferido pelo prefixo do banco:
 
 ```dotenv
-DB_TYPE=postgresql
-DB_HOST=localhost
-DB_PORT=5432
-DB_USER=postgres
-DB_PASS=postgres
-DB_NAME=qa_database
+POSTGRESQL_HOST=localhost
+POSTGRESQL_PORT=5432
+POSTGRESQL_USER=qa_user
+POSTGRESQL_PASS="sua_senha"
+POSTGRESQL_NAME=qa_database
 ```
+
+Também é possível usar a configuração genérica `DB_` e informar o tipo explicitamente:
+
+```dotenv
+DB_TYPE=oracle
+DB_HOST=localhost
+DB_PORT=1521
+DB_USER=qa_user
+DB_PASS="sua_senha"
+DB_NAME=FREEPDB1
+```
+
+Os prefixos `POSTGRESQL_`, `SQLSERVER_`, `MYSQL_` e `ORACLE_` definem o tipo do banco. Na configuração genérica, `DB_TYPE` aceita `postgresql`, `sqlserver`, `mysql` ou `oracle`. No Oracle, `NAME` representa o service name.
+
+O mesmo `.env` pode configurar vários bancos, conexões e bases. Em uma conexão nomeada, o alias fica entre o tipo e o campo, como em `POSTGRESQL_PRINCIPAL_HOST` ou `ORACLE_LEGADO_HOST`. Quando houver mais de uma conexão, defina `DB_DEFAULT_CONNECTION` ou informe `connection` na tarefa. Consulte [[Múltiplas conexões e bases]] para a configuração completa.
 
 O arquivo é lido no processo Node quando a primeira tarefa precisa da configuração. Valores de `Cypress.env()` e da propriedade `env` do Cypress não são convertidos automaticamente em configurações `DB_*`. Para configurar o banco, use `.env` ou variáveis disponíveis em `process.env`.
 
@@ -110,7 +124,26 @@ cy.task('db:select', {
 });
 ```
 
-## Usar outra conexão ou base
+## Usar outro banco, conexão ou base
+
+Quando o `.env` usa o prefixo simples `ORACLE_`, o banco também pode ser
+selecionado explicitamente com `connection: 'oracle'`:
+
+```javascript
+cy.task('db:select', {
+  sql: 'SELECT ID, STATUS FROM PEDIDOS WHERE ID = ?',
+  params: [1001],
+  connection: 'oracle',
+}).then((pedidos) => {
+  expect(pedidos).to.have.length(1);
+  expect(pedidos[0].STATUS).to.equal('APROVADO');
+});
+```
+
+No Cypress, o campo `connection` da tarefa seleciona a conexão. Ele corresponde
+ao uso de `DatabaseService.connection(nome)` na API principal.
+
+Para uma conexão nomeada ou outra base:
 
 ```javascript
 cy.task('db:select', {

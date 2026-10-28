@@ -74,7 +74,7 @@ ORACLE_NAME=FREEPDB1
 a única conexão configurada, a biblioteca a seleciona automaticamente. Ela
 também pode ser selecionada explicitamente com `connection('oracle')`.
 
-## Conexão genérica
+## Conexão nomeada com prefixo genérico
 
 ```dotenv
 DB_CONNECTIONS_PRINCIPAL_TYPE=oracle

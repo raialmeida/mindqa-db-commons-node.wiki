@@ -21,46 +21,37 @@ O Oracle usa o modo Thin e não exige Oracle Instant Client.
 
 ## Configuração
 
-Crie `.env` no diretório em que o comando de testes é executado. As chaves podem
-usar o prefixo genérico `DB_`, com o tipo definido em `DB_TYPE`, ou um prefixo
-que identifique diretamente o banco: `POSTGRESQL_`, `SQLSERVER_`, `MYSQL_` ou
-`ORACLE_`. Com o prefixo específico, o tipo é inferido e `TYPE` pode ser
-omitido. Use no arquivo o conjunto correspondente ao banco que será acessado:
+Crie `.env` no diretório em que o comando de testes é executado. O tipo pode ser
+inferido pelo prefixo do banco:
 
 ```dotenv
-# PostgreSQL
+# Configuração com tipo inferido
 POSTGRESQL_HOST=localhost
 POSTGRESQL_PORT=5432
 POSTGRESQL_USER=qa_user
 POSTGRESQL_PASS="sua_senha"
 POSTGRESQL_NAME=qa_database
-
-# SQL Server
-SQLSERVER_HOST=localhost
-SQLSERVER_PORT=1433
-SQLSERVER_USER=qa_user
-SQLSERVER_PASS="sua_senha"
-SQLSERVER_NAME=qa_database
-
-# MySQL
-MYSQL_HOST=localhost
-MYSQL_PORT=3306
-MYSQL_USER=qa_user
-MYSQL_PASS="sua_senha"
-MYSQL_NAME=qa_database
-
-# Oracle
-ORACLE_HOST=localhost
-ORACLE_PORT=1521
-ORACLE_USER=qa_user
-ORACLE_PASS="sua_senha"
-ORACLE_NAME=FREEPDB1
 ```
 
-No Oracle, `NAME` representa o service name. O `.env` pode configurar um único
-banco ou várias conexões. Para esses casos, consulte
-[[Múltiplas conexões e bases]]. Consulte também a
-[[Referência de configuração]] para todos os campos disponíveis.
+Também é possível usar a configuração genérica `DB_` e informar o tipo
+explicitamente:
+
+```dotenv
+# Configuração raiz genérica
+DB_TYPE=oracle
+DB_HOST=localhost
+DB_PORT=1521
+DB_USER=qa_user
+DB_PASS="sua_senha"
+DB_NAME=FREEPDB1
+```
+
+Os prefixos `POSTGRESQL_`, `SQLSERVER_`, `MYSQL_` e `ORACLE_` definem o tipo do
+banco. Na configuração genérica, `DB_TYPE` aceita `postgresql`, `sqlserver`,
+`mysql` ou `oracle`. No Oracle, `NAME` representa o service name. O `.env` pode
+configurar um único banco ou várias conexões. Para esses casos, consulte
+[[Múltiplas conexões e bases]]. Consulte também a [[Referência de configuração]]
+para todos os campos disponíveis.
 
 Com apenas uma conexão configurada, ela é selecionada automaticamente. Quando
 houver mais de uma, defina a conexão padrão:
@@ -99,6 +90,32 @@ console.log(atualizados);
 ```
 
 `execute()` devolve a quantidade de linhas afetadas, não o ID gerado.
+
+## Selecionar outra conexão ou base
+
+Quando houver mais de uma conexão configurada, use `connection(nome)` para
+selecionar o destino. Uma configuração com prefixo `ORACLE_` pode ser acessada
+como `oracle`:
+
+```javascript
+await DatabaseService.connection('oracle').select(
+  'SELECT ID, STATUS FROM PEDIDOS WHERE ID = ?',
+  1001,
+);
+```
+
+Para selecionar uma base específica, encadeie `database(nome)`. Este exemplo
+usa a conexão configurada com o prefixo `SQLSERVER_` e substitui somente a base:
+
+```javascript
+await DatabaseService.connection('sqlserver')
+  .database('qa_auditoria')
+  .execute('UPDATE eventos SET processado = ? WHERE id = ?', true, 10);
+```
+
+Em uma conexão nomeada, use o alias. Por exemplo,
+`ORACLE_LEGADO_HOST` é selecionada com `connection('legado')`. Consulte
+[[Múltiplas conexões e bases]] para mais exemplos.
 
 ## CommonJS
 

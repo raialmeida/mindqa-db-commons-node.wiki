@@ -10,18 +10,35 @@ Instale a biblioteca no projeto de testes:
 npm install --save-dev @mindqa/db-commons
 ```
 
-Configure o banco em `.env`:
+Configure o banco em `.env`. O tipo pode ser inferido pelo prefixo do banco:
 
 ```dotenv
-DB_TYPE=postgresql
-DB_HOST=localhost
-DB_PORT=5432
-DB_USER=postgres
-DB_PASS=postgres
-DB_NAME=qa_database
+POSTGRESQL_HOST=localhost
+POSTGRESQL_PORT=5432
+POSTGRESQL_USER=qa_user
+POSTGRESQL_PASS="sua_senha"
+POSTGRESQL_NAME=qa_database
 ```
 
-O arquivo será selecionado conforme as regras descritas em [[Configuração por ambiente]].
+Também é possível usar a configuração genérica `DB_` e informar o tipo
+explicitamente:
+
+```dotenv
+DB_TYPE=oracle
+DB_HOST=localhost
+DB_PORT=1521
+DB_USER=qa_user
+DB_PASS="sua_senha"
+DB_NAME=FREEPDB1
+```
+
+Os prefixos `POSTGRESQL_`, `SQLSERVER_`, `MYSQL_` e `ORACLE_` definem o tipo do
+banco. Na configuração genérica, `DB_TYPE` aceita `postgresql`, `sqlserver`,
+`mysql` ou `oracle`. No Oracle, `NAME` representa o service name.
+
+O arquivo será selecionado conforme as regras descritas em
+[[Configuração por ambiente]]. Para várias conexões e bases, consulte
+[[Múltiplas conexões e bases]].
 
 ## Consultar após uma ação na interface
 
